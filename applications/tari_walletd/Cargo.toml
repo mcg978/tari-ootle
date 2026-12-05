@@ -81,7 +81,7 @@ webrtc = "0.14.0"
 # `danger-credential-internals` exposes a stored passkey's signature counter, which login checks.
 webauthn-rs = { workspace = true, features = ["danger-credential-internals"] }
 uuid = { workspace = true }
-wasm-opt = "0.116.1"
+wasm-opt = { version = "0.116.1", default-features = false, features = [] }
 tempfile.workspace = true
 sha2 = { workspace = true }
 subtle = { workspace = true }

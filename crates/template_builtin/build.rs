@@ -86,6 +86,11 @@ fn compile_template<P: AsRef<Path>>(package_dir: P) -> io::Result<()> {
         .current_dir(package_dir.as_ref())
         .env_remove("CARGO_ENCODED_RUSTFLAGS")
         .env_remove("RUSTFLAGS")
+        // The nested wasm build must not share the parent's CARGO_TARGET_DIR: the
+        // parent holds that directory's lock, so a shared dir deadlocks both.
+        // Unset -> cargo defaults to <template>/target, keeping the lock local.
+        .env_remove("CARGO_TARGET_DIR")
+        .env_remove("CARGO_BUILD_TARGET_DIR")
         .args(args)
         .output()?;
 
