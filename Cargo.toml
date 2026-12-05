@@ -30,6 +30,7 @@ members = [
     "crates/jellyfish",
     "crates/logging",
     "crates/p2p",
+    "crates/pq_migration",
     "crates/rpc_state_sync",
     "crates/sidechain",
     "crates/state_store_rocksdb",
