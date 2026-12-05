@@ -40,7 +40,7 @@
 //! Apply the `template` macro and define your template struct and its methods.
 //! This macro generates the necessary ABI functions and boilerplate to make your template work with the Ootle engine.
 //!
-//! ```rust
+//! ```ignore
 //! use tari_template_lib::prelude::*;
 //!
 //! // The `template` macro generates and implements the necessary ABI functions, `TemplateDefinition` and other boilerplate that

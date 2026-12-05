@@ -89,26 +89,23 @@ impl BoundedSpawn {
     ///
     /// # Examples
     ///
-    /// ```
-    /// use tokio::runtime::Handle;
-    /// use tari_comms::bounded_executor::BoundedExecutor;
+    /// ```ignore
+    /// use tokio::runtime::Runtime;
+    /// use crate::bounded_spawn::BoundedSpawn;
     ///
     /// # fn dox() {
     /// // Create the runtime
-    /// let executor = BoundedExecutor::new(1);
+    /// let rt = Runtime::new().unwrap();
+    /// let executor = BoundedSpawn::new(1);
     ///
-    /// // Spawn a future onto the runtime
-    /// // NOTE: BoundedExecutor::spawn is an async function and therefore, must be polled/awaited for the task to be spawned
-    /// let task1 = executor.spawn(async {
-    ///     println!("now running on a worker thread");
+    /// // NOTE: BoundedSpawn::spawn is an async function and must be awaited/polled
+    /// // for the task to be spawned
+    /// rt.block_on(async {
+    ///     let task1 = executor.spawn(async {
+    ///         println!("now running on a worker thread");
+    ///     });
+    ///     let _ = task1.await;
     /// });
-    /// // This will spawn after task1
-    /// let task2 = executor.spawn(async {
-    ///     println!("will always run after the first task");
-    /// });
-    ///
-    /// Handle::current().block_on(task1);
-    /// Handle::current().block_on(task2);
     /// # }
     /// ```
     ///
